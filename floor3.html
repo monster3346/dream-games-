@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tầng 3 - Game Center | Dream Games Long Biên</title>
+  <meta name="description" content="Khám phá 73 máy game đỉnh cao tại Tầng 3 Game Center Dream Games Long Biên - Redemption, PZ Game, Arcade chuẩn Nhật Bản">
+  <!-- Fonts + BS5 + AOS + GSAP -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --red: #E30613;
+      --white: #ffffff;
+      --black: #111111;
+      --gray: #f8f8f8;
+      --yellow: #FFC107;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      color: #fff;
+      margin: 0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    a {
+      text-decoration: none;
+    }
+    /* HEADER */
+    header {
+      background: var(--red);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      box-shadow: 0 4px 20px rgba(227, 6, 19, 0.35);
+    }
+    .logo-img {
+      height: 56px;
+      transition: 0.3s;
+    }
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+    .navbar-nav .nav-link {
+      color: white !important;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      padding: 8px 18px !important;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    /* HERO MINI */
+    .hero-mini {
+      height: 50vh;
+      min-height: 400px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+      margin-top: 80px;
+      overflow: hidden;
+      background: url('https://images.unsplash.com/photo-1621274403997-214302c705f9?w=1920') center/cover no-repeat;
+    }
+    .hero-mini::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero-mini-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-mini h1 {
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      text-shadow: 0 0 30px var(--red);
+    }
+    /* SECTION */
+    section {
+      padding: 110px 0;
+      position: relative;
+    }
+    .section-title {
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      color: var(--red);
+      text-align: center;
+      margin-bottom: 70px;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      width: 120px;
+      height: 7px;
+      background: var(--red);
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 4px;
+    }
+    /* CATEGORY BANNER */
+    .category-banner {
+      position: relative;
+      height: 300px;
+      margin-bottom: 60px;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .category-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 1;
+    }
+    .category-banner img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+    .category-banner:hover img {
+      transform: scale(1.1);
+    }
+    .category-banner-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      padding: 30px;
+    }
+    .category-banner h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      text-shadow: 0 0 20px rgba(0,0,0,0.8);
+    }
+    .category-banner p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    /* GAME GRID */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 80px;
+    }
+    .game-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: 0.4s;
+      cursor: pointer;
+    }
+    .game-item:hover {
+      transform: translateY(-10px);
+      border-color: var(--red);
+      box-shadow: 0 20px 40px rgba(227, 6, 19, 0.2);
+    }
+    .game-item-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+    .game-item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+    .game-item:hover .game-item-image img {
+      transform: scale(1.1);
+    }
+    .game-item-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to top, rgba(227,6,19,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: 0.4s;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 20px;
+    }
+    .game-item:hover .game-item-overlay {
+      opacity: 1;
+    }
+    .game-item-content {
+      padding: 20px;
+    }
+    .game-item h4 {
+      color: var(--yellow);
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .game-item p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    /* MODAL */
+    .game-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 10000;
+      overflow-y: auto;
+    }
+    .modal-content {
+      position: relative;
+      max-width: 900px;
+      margin: 50px auto;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .modal-header {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+    }
+    .modal-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .modal-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to top, #1a1a1a 0%, transparent 100%);
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 10001;
+      transition: 0.3s;
+    }
+    .modal-close:hover {
+      transform: rotate(90deg);
+    }
+    .modal-body {
+      padding: 40px;
+    }
+    .modal-title {
+      font-size: 2.5rem;
+      color: var(--yellow);
+      margin-bottom: 20px;
+    }
+    .modal-description {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+    .modal-video {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 15px;
+      margin-bottom: 30px;
+    }
+    .modal-video iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .modal-instructions {
+      background: rgba(227, 6, 19, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      border: 1px solid rgba(227, 6, 19, 0.3);
+    }
+    .modal-instructions h5 {
+      color: var(--red);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+    .modal-instructions ol {
+      padding-left: 20px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .modal-instructions li {
+      margin-bottom: 10px;
+    }
+    /* BACK-TO-TOP */
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--red);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      z-index: 999;
+    }
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      color: white;
+      padding: 90px 0 30px;
+      margin-top: 80px;
+    }
+    footer a {
+      color: var(--red);
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .game-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      .category-banner h2 {
+        font-size: 2rem;
+      }
+      .modal-content {
+        margin: 0;
+        border-radius: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .modal-body {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="https://dreamgames-net.com/images/logo02.png" alt="Dream Games" class="logo-img">
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <i class="fas fa-bars text-white fs-2"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">TRANG CHỦ</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#about">GIỚI THIỆU</a></li>
+            <li class="nav-item"><a class="nav-link active" href="index.html#floors">KHÔNG GIAN CHƠI</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#promo">KHUYẾN MÃI</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#contact">ĐỊA ĐIỂM</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO MINI -->
+  <section class="hero-mini">
+    <div class="container hero-mini-content">
+      <h1 data-aos="fade-down">TẦNG 3 - GAME CENTER</h1>
+      <p class="fs-4 mt-3" data-aos="fade-up" data-aos-delay="200">73 Máy Game Chuẩn Nhật - Đổi Quà Độc Lạ</p>
+    </div>
+  </section>
+
+  <!-- KHU VỰC REDEMPTION GAME -->
+  <section>
+    <div class="container">
+      <!-- BANNER GIỚI THIỆU -->
+      <div class="category-banner" data-aos="fade-up" style="background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200') center/cover;">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200" alt="Redemption Game">
+        <div class="category-banner-content">
+          <h2>REDEMPTION GAME</h2>
+          <p>Máy nhả phiếu thưởng đa dạng, chơi nhóm 1-10 người, đổi quà Nhật độc lạ. Đầu tư lớn về công nghệ và phần thưởng hấp dẫn.</p>
+        </div>
+      </div>
+
+      <!-- GRID MÁY GAME -->
+      <div class="game-grid" data-aos="fade-up">
+        <div class="game-item" onclick="openModal('Celestial Hoop Harvest', 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800', 'Đặt phiếu, ném bóng vào rổ, nhận điểm thưởng.', 'https://www.youtube.com/embed/G8IlfFMt3so?si=M1lKfl_SO5_EE35k')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400" alt="Celestial Hoop Harvest">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Celestial Hoop Harvest</h4>
+            <p>Ném bóng vào rổ, nhận phiếu thưởng</p>
+          </div>
+        </div>
+
+        <div class="game-item" onclick="openModal('Platinum Slam Surge', 'https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=800', 'Đập búa mạnh tay, leo lên đỉnh điểm.', 'https://www.youtube.com/embed/G8IlfFMt3so?si=M1lKfl_SO5_EE35k')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=400" alt="Platinum Slam Surge">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Platinum Slam Surge</h4>
+            <p>Đập búa, thử sức mạnh</p>
+          </div>
+        </div>
+
+        <div class="game-item" onclick="openModal('Diamond Dunk Dominion', 'https://images.unsplash.com/photo-1545809074-59472b3ed8c8?w=800', 'Ném bóng rổ vào rổ, càng xa càng nhiều điểm.', 'https://www.youtube.com/embed/G8IlfFMt3so?si=M1lKfl_SO5_EE35k')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1545809074-59472b3ed8c8?w=400" alt="Diamond Dunk Dominion">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Diamond Dunk Dominion</h4>
+            <p>Ném bóng rổ chính xác</p>
+          </div>
+        </div>
+
+        <div class="game-item" onclick="openModal('Eclipse Alley Empire', 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', 'Lăn bóng bowling đúng khe, nhân đôi điểm thưởng.', 'https://www.youtube.com/embed/G8IlfFMt3so?si=M1lKfl_SO5_EE35k')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400" alt="Eclipse Alley Empire">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Eclipse Alley Empire</h4>
+            <p>Lăn bóng bowling chuẩn xác</p>
+          </div>
+        </div>
+
+        <div class="game-item" onclick="openModal('Aurora Roll Royale', 'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=800', 'Lắc xúc xắc, dự đoán kết quả, nhận thưởng lớn.', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400" alt="Aurora Roll Royale">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Aurora Roll Royale</h4>
+            <p>Lắc xúc xắc may mắn</p>
+          </div>
+        </div>
+
+        <div class="game-item" onclick="openModal('Obsidian Coin Citadel', 'https://images.unsplash.com/photo-1566577738964-0970c2371e56?w=800', 'Bỏ xu, đẩy xu, xếp chồng xu để nhận thưởng.', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1566577738964-0970c2371e56?w=400" alt="Obsidian Coin Citadel">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Obsidian Coin Citadel</h4>
+            <p>Xếp xu, đổi quà lớn</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thêm các máy khác tương tự -->
+      <div class="text-center mb-5">
+        <button class="back-btn" onclick="window.location.href='index.html#floors'">
+          <i class="fas fa-arrow-left me-2"></i>QUAY LẠI TRANG CHỦ
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHU VỰC PZ GAME -->
+  <section style="background: linear-gradient(to bottom, #1a1a1a, #2d2d2d);">
+    <div class="container">
+      <div class="category-banner" data-aos="fade-up" style="background: url('https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=1200') center/cover;">
+        <img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=1200" alt="PZ Game">
+        <div class="category-banner-content">
+          <h2>PZ GAME - GẮP THÚ BÔNG</h2>
+          <p>Số lượng máy lớn nhất Việt Nam, thú bông Nhật/Hàn chính hãng, tỷ lệ trúng cao. Hơn 28 máy với các kích thước và chủng loại khác nhau.</p>
+        </div>
+      </div>
+
+      <div class="game-grid" data-aos="fade-up">
+        <div class="game-item" onclick="openModal('Velvet Prize Vault', 'https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=800', 'Gắp thú bông chính hãng với cần điều khiển chính xác. Thú Nhật độc lạ.', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=400" alt="Velvet Prize Vault">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Velvet Prize Vault</h4>
+            <p>Gắp thú bông cao cấp</p>
+          </div>
+        </div>
+
+        <div class="game-item" onclick="openModal('Diamond Claw Lounge', 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800', 'Máy gắp thú bông lớn, chính xác, dễ chơi cho mọi lứa tuổi.', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400" alt="Diamond Claw Lounge">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Diamond Claw Lounge</h4>
+            <p>Máy gắp thú cỡ lớn</p>
+          </div>
+        </div>
+
+        <div class="game-item" onclick="openModal('Luxe Plush Empire', 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', 'Gắp thú bông Limited Edition, tỷ lệ trúng cao.', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400" alt="Luxe Plush Empire">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Luxe Plush Empire</h4>
+            <p>Thú bông Limited</p>
+          </div>
+        </div>
+
+        <div class="game-item" onclick="openModal('Royal Claw Atelier', 'https://images.unsplash.com/photo-1545809074-59472b3ed8c8?w=800', 'Máy gắp thú mini, dành cho trẻ em và người mới chơi.', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1545809074-59472b3ed8c8?w=400" alt="Royal Claw Atelier">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Royal Claw Atelier</h4>
+            <p>Máy gắp mini</p>
+          </div>
+        </div>
+      </div>
+
+      <!--Thêm các máy PZ khác tương tự-->
+      <div class="text-center mb-5">
+        <button class="back-btn" onclick="window.location.href='index.html#floors'">
+          <i class="fas fa-arrow-left me-2"></i>QUAY LẠI TRANG CHỦ
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHU VỰC ARCADE -->
+  <section>
+    <div class="container">
+      <div class="category-banner" data-aos="fade-up" style="background: url('https://images.unsplash.com/photo-1611996575749-79a3a2502278?w=1200') center/cover;">
+        <img src="https://images.unsplash.com/photo-1611996575749-79a3a2502278?w=1200" alt="Arcade Game">
+        <div class="category-banner-content">
+          <h2>ARCADE & OTHER GAMES</h2>
+          <p>Đua xe, bắn súng, nhảy, thú nhún, game cổ điển đến hiện đại cho mọi lứa tuổi. Hơn 30 máy game đa dạng.</p>
+        </div>
+      </div>
+
+      <div class="game-grid" data-aos="fade-up">
+        <div class="game-item" onclick="openModal('Velocity Apex Dominion', 'https://images.unsplash.com/photo-1611996575749-79a3a2502278?w=800', 'Game đua xe tốc độ cao, thi đấu online, đồ họa 4K.', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1611996575749-79a3a2502278?w=400" alt="Velocity Apex Dominion">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Velocity Apex Dominion</h4>
+            <p>Đua xe tốc độ cao</p>
+          </div>
+        </div>
+
+        <div class="game-item" onclick="openModal('Shadowstrike Noir Arsenal', 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800', 'Bắn súng góc nhìn thứ nhất, nhiệm vụ chống khủng bố.', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400" alt="Shadowstrike Noir Arsenal">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Shadowstrike Noir Arsenal</h4>
+            <p>Bắn súng FPS</p>
+          </div>
+        </div>
+
+        <div class="game-item" onclick="openModal('Symphony Pulse Atelier', 'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=800', 'Nhảy theo nhạc, chạm vào các điểm cảm ứng.', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+          <div class="game-item-image">
+            <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400" alt="Symphony Pulse Atelier">
+            <div class="game-item-overlay">
+              <i class="fas fa-play-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+          </div>
+          <div class="game-item-content">
+            <h4>Symphony Pulse Atelier</h4>
+            <p>Game nhảy theo nhịp</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thêm các máy Arcade khác tương tự -->
+      <div class="text-center mb-5">
+        <button class="back-btn" onclick="window.location.href='index.html#floors'">
+          <i class="fas fa-arrow-left me-2"></i>QUAY LẠI TRANG CHỦ
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME MODAL -->
+  <div id="gameModal" class="game-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-header">
+        <img id="modalImage" src="" alt="">
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-video">
+          <iframe id="modalVideo" src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="modal-instructions">
+          <h5>CÁCH CHƠI CHI TIẾT</h5>
+          <ol id="modalInstructions">
+            <!-- Hướng dẫn sẽ được thêm động -->
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container text-center text-white">
+      <img src="https://dreamgames-net.com/images/logo02.png" alt="Dream Games" style="height:65px;">
+      <p class="mt-4 fs-5">© 2025 Dream Games Long Biên. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- BACK-TO-TOP -->
+  <button id="backToTop" title="Lên đầu trang"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    /* Back-to-top */
+    const btt = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      window.scrollY > 300 ? btt.classList.add('show') : btt.classList.remove('show');
+    });
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* MODAL FUNCTIONS */
+    function openModal(title, image, description, video) {
+      document.getElementById('gameModal').style.display = 'block';
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalImage').src = image;
+      document.getElementById('modalDescription').textContent = description;
+      document.getElementById('modalVideo').src = video + '?autoplay=1';
+      
+      // Tạo hướng dẫn chi tiết tùy theo tên máy
+      const instructions = generateInstructions(title);
+      const ol = document.getElementById('modalInstructions');
+      ol.innerHTML = '';
+      instructions.forEach(instruction => {
+        const li = document.createElement('li');
+        li.textContent = instruction;
+        ol.appendChild(li);
+      });
+      
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('gameModal').style.display = 'none';
+      document.getElementById('modalVideo').src = '';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Đóng modal khi nhấp ra ngoài
+    document.getElementById('gameModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Escape key đóng modal
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Tạo hướng dẫn chơi chi tiết cho từng máy
+    function generateInstructions(gameName) {
+      const instructions = {
+        'Celestial Hoop Harvest': [
+          'Đặt phiếu chơi vào khe',
+          'Nhấn nút bắt đầu',
+          'Ném bóng vào rổ trong 30 giây',
+          'Mỗi rổ có điểm khác nhau',
+          'Nhận phiếu thưởng tỷ lệ 1:1 với điểm'
+        ],
+        'Platinum Slam Surge': [
+          'Cầm búa chắc chắn',
+          'Đập mạnh vào điểm trung tâm',
+          'Càng mạnh điểm càng cao',
+          'Đạt điểm milestone để nhận thêm phiếu',
+          'Kiểm tra điểm trên màn hình'
+        ],
+        'Diamond Dunk Dominion': [
+          'Chọn mức độ khó',
+          'Ném bóng rổ từ xa',
+          'Càng xa điểm càng nhân đôi',
+          'Liên tiếp vào rổ để active combo',
+          'Nhận phiếu theo tỷ lệ'
+        ],
+        'Velvet Prize Vault': [
+          'Di chuyển cần gắp đến vị trí thú',
+          'Nhấn nút hạ cần',
+          'Điều chỉnh lực gắp phù hợp',
+          'Di chuyển thú đến khe thả',
+          'Nhận thú bông hoặc đổi phiếu'
+        ],
+        'Velocity Apex Dominion': [
+          'Chọn xe và đường đua',
+          'Đạp ga, điều khiển vô lăng',
+          'Sử dụng nitro đúng lúc',
+          'Về nhất để nhận x2 phiếu thưởng',
+          'Kết nối online thi đấu quốc tế'
+        ],
+        'Shadowstrike Noir Arsenal': [
+          'Nhấn Start để bắt đầu',
+          'Sử dụng súng bắn vào mục tiêu',
+          'Tích lũy combo liên tiếp',
+          'Chinh phục boss cuối màn',
+          'Nhận phiếu theo điểm tích lũy'
+        ],
+        'Symphony Pulse Atelier': [
+          'Chọn bài nhạc yêu thích',
+          'Chạm vào các điểm sáng đúng nhịp',
+          'Giữ combo để tăng điểm',
+          'Hoàn thành bài để mở khóa mới',
+          'Nhận phiếu theo độ khó'
+        ]
+      };
+      
+      return instructions[gameName] || [
+        'Đặt phiếu chơi vào khe',
+        'Đọc kỹ hướng dẫn trên màn hình',
+        'Chơi theo luật trò chơi',
+        'Tích lũy điểm và nhận phiếu thưởng',
+        'Đổi phiếu lấy quà tại quầy'
+      ];
+    }
+  </script>
+</body>
+</html>

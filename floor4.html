@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tầng 4 - Bowling & Billiards | Dream Games Long Biên</title>
+  <meta name="description" content="Trải nghiệm Bowling & Billiards đẳng cấp tại Tầng 4 Dream Games Long Biên - 10 đường bowling, 15 bàn billiards chuẩn quốc tế">
+  <!-- Fonts + BS5 + AOS + GSAP -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --red: #E30613;
+      --white: #ffffff;
+      --black: #111111;
+      --gray: #f8f8f8;
+      --yellow: #FFC107;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      color: #333;
+      margin: 0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+    img {
+      max-width: 100%;
+    }
+    a {
+      text-decoration: none;
+    }
+    /* HEADER */
+    header {
+      background: var(--red);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      box-shadow: 0 4px 20px rgba(227, 6, 19, 0.35);
+    }
+    .logo-img {
+      height: 56px;
+      transition: 0.3s;
+    }
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+    .navbar-nav .nav-link {
+      color: white !important;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      padding: 8px 18px !important;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    /* HERO MINI */
+    .hero-mini {
+      height: 50vh;
+      min-height: 400px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+      margin-top: 80px;
+      overflow: hidden;
+      background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1920') center/cover no-repeat;
+    }
+    .hero-mini::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero-mini-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-mini h1 {
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      text-shadow: 0 0 30px var(--red);
+    }
+    /* SECTION */
+    section {
+      padding: 110px 0;
+      position: relative;
+    }
+    .section-title {
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      color: var(--red);
+      text-align: center;
+      margin-bottom: 70px;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      width: 120px;
+      height: 7px;
+      background: var(--red);
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 4px;
+    }
+    /* FACILITY CARDS */
+    .facility-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: 0.4s;
+      height: 100%;
+    }
+    .facility-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--red);
+    }
+    .facility-icon {
+      font-size: 3.5rem;
+      color: var(--red);
+      margin-bottom: 20px;
+    }
+    .facility-card h3 {
+      color: var(--yellow);
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .facility-card p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+    }
+    .facility-specs {
+      margin-top: 20px;
+    }
+    .facility-specs li {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 20px;
+    }
+    .facility-specs li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-weight: bold;
+    }
+    .back-btn {
+      background: var(--red);
+      color: white;
+      padding: 12px 35px;
+      border-radius: 30px;
+      font-weight: 700;
+      border: none;
+      transition: 0.3s;
+      margin-top: 40px;
+    }
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(227, 6, 19, 0.5);
+    }
+    /* BACK-TO-TOP */
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--red);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      z-index: 999;
+    }
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      color: white;
+      padding: 90px 0 30px;
+      margin-top: 80px;
+    }
+    footer a {
+      color: var(--red);
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="https://dreamgames-net.com/images/logo02.png" alt="Dream Games" class="logo-img">
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <i class="fas fa-bars text-white fs-2"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">TRANG CHỦ</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#about">GIỚI THIỆU</a></li>
+            <li class="nav-item"><a class="nav-link active" href="index.html#floors">KHÔNG GIAN CHƠI</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#promo">KHUYẾN MÃI</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#contact">ĐỊA ĐIỂM</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO MINI -->
+  <section class="hero-mini">
+    <div class="container hero-mini-content">
+      <h1 data-aos="fade-down">TẦNG 4 - BOWLING & BILLIARDS</h1>
+      <p class="fs-4 mt-3" data-aos="fade-up" data-aos-delay="200">Bowling Chuẩn Quốc Tế - Billiards Đẳng Cấp</p>
+    </div>
+  </section>
+
+  <!-- DỊCH VỤ -->
+  <section>
+    <div class="container">
+      <div class="row g-4">
+        <!-- BOWLING -->
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="facility-card">
+            <div class="text-center">
+              <i class="fas fa-bowling-ball facility-icon"></i>
+              <h3>BOWLING</h3>
+              <p class="fs-5">10 đường bowling chuẩn quốc tế với hệ thống tính điểm tự động hiện đại nhất.</p>
+            </div>
+            <ul class="facility-specs list-unstyled mt-4">
+              <li>Đường chuẩn quốc tế 18m</li>
+              <li>Máy tính điểm tự động QubicaAMF</li>
+              <li>Ổ găng bowling cao cấp</li>
+              <li>Giày chuyên dụng đa size</li>
+              <li>Hệ thống đèn LED hiệu ứng</li>
+              <li>Làn riêng biệt cho gia đình</li>
+              <li>Phù hợp tổ chức giải đấu</li>
+            </ul>
+          </div>
+        </div>
+        <!-- BILLIARDS -->
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="facility-card">
+            <div class="text-center">
+              <i class="fas fa-cube facility-icon"></i>
+              <h3>BILLIARDS</h3>
+              <p class="fs-5">15 bàn billiards chuẩn giải đấu với không gian sang trọng, yên tĩnh.</p>
+            </div>
+            <ul class="facility-specs list-unstyled mt-4">
+              <li>15 bàn Pool 9ft - 8ft - 7ft</li>
+              <li>Bàn chuẩn giải đấu quốc tế</li>
+              <li>Băng ghế da cao cấp</li>
+              <li>Đèn chiếu sáng tiêu chuẩn</li>
+              <li>Tip cue chuyên nghiệp</li>
+              <li>Không gian VIP riêng tư</li>
+              <li>Dịch vụ phục vụ tận bàn</li>
+            </ul>
+          </div>
+        </div>
+        <!-- BAR & LOUNGE -->
+        <div class="col-lg-12" data-aos="fade-up">
+          <div class="facility-card">
+            <div class="text-center">
+              <i class="fas fa-cocktail facility-icon"></i>
+              <h3>BAR & LOUNGE</h3>
+              <p class="fs-5">Không gian thư giãn sang trọng với đồ uống, đồ ăn nhanh phục vụ giữa các trận đấu.</p>
+            </div>
+            <div class="row mt-4">
+              <div class="col-md-4">
+                <h6 class="text-danger mb-3">ĐỒ UỐNG</h6>
+                <ul class="facility-specs list-unstyled">
+                  <li>Cocktail đặc biệt</li>
+                  <li>Bia tươi nhập khẩu</li>
+                  <li>Nước ép tự nhiên</li>
+                </ul>
+              </div>
+              <div class="col-md-4">
+                <h6 class="text-danger mb-3">ĐỒ ĂN NHANH</h6>
+                <ul class="facility-specs list-unstyled">
+                  <li>Pizza Ý đặc biệt</li>
+                  <li>Burger & Hotdog</li>
+                  <li>Snacks đa dạng</li>
+                </ul>
+              </div>
+              <div class="col-md-4">
+                <h6 class="text-danger mb-3">KHÔNG GIAN</h6>
+                <ul class="facility-specs list-unstyled">
+                  <li>Sofa da cao cấp</li>
+                  <li>TV màn hình lớn</li>
+                  <li>WiFi tốc độ cao</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NÚT QUAY LẠI -->
+      <div class="text-center mt-5">
+        <button class="back-btn" onclick="window.location.href='index.html#floors'">
+          <i class="fas fa-arrow-left me-2"></i>QUAY LẠI TRANG CHỦ
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container text-center text-white">
+      <img src="https://dreamgames-net.com/images/logo02.png" alt="Dream Games" style="height:65px;">
+      <p class="mt-4 fs-5">© 2025 Dream Games Long Biên. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- BACK-TO-TOP -->
+  <button id="backToTop" title="Lên đầu trang"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    /* Back-to-top */
+    const btt = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      window.scrollY > 300 ? btt.classList.add('show') : btt.classList.remove('show');
+    });
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* Active nav link */
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 100;
+        if (scrollY >= top) cur = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').slice(1) === cur) link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
